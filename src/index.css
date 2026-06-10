@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-youchu-white: #F8FBFC;
+  --color-youchu-cream: #E8F4F8;
+  --color-youchu-accent: #B3D4D9;
+  --color-youchu-text: #384258;
+}
+
+:root {
+  --youchu-white: #F8FBFC;
+  --youchu-cream: #E8F4F8;
+  --youchu-accent: #B3D4D9;
+  --youchu-text: #384258;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--youchu-white);
+  color: var(--youchu-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 手机 App 统一视口：390×844（iPhone 14 逻辑分辨率） */
+.app-shell {
+  width: 100%;
+  max-width: 390px;
+  height: 100dvh;
+  max-height: 844px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: var(--youchu-white);
+}
+
+.app-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.overscroll-contain {
+  overscroll-behavior: contain;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 优雅的移动端滚动条 */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--youchu-accent);
+  border-radius: 10px;
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--youchu-text);
+}
+
+/* 隐藏部分区域的滚动条但保留滚动功能 */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* 发现页 · 食谱书质感 */
+.discover-paper {
+  background-color: #fffcf7;
+  background-image:
+    linear-gradient(90deg, rgba(74, 66, 56, 0.04) 0, rgba(74, 66, 56, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(212, 197, 179, 0.14) 1px, transparent 1px);
+  background-size: 28px 100%, 100% 26px;
+}
+
+.discover-book-cover {
+  background: linear-gradient(145deg, #ebe4d6 0%, #f5efe4 45%, #e8dfd0 100%);
+  box-shadow:
+    0 14px 36px rgba(74, 66, 56, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.discover-spine {
+  background: linear-gradient(90deg, #6d5438 0%, #a08050 38%, #c4a574 72%, #8b6914 100%);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.18);
+}
